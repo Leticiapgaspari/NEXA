@@ -1,0 +1,60 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.grid {
+  position: absolute;
+  inset: -50px 0 0;
+  background-image:
+    linear-gradient(rgba(204, 214, 246, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204, 214, 246, 0.035) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+  animation: drift 10s ease-in-out infinite;
+}
+
+/* posições fixas: no topo à direita e embaixo à esquerda */
+.glow1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: 8%;
+}
+
+.glow2 {
+  width: 520px;
+  height: 520px;
+  top: 55%;
+  left: 2%;
+  animation-delay: -4s;
+}
+
+@keyframes gridMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(50px); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, 30px); }
+}
+
+@media (max-width: 767px) {
+  .glow1,
+  .glow2 {
+    width: 300px;
+    height: 300px;
+  }
+}

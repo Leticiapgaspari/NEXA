@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { calcularPerfil } from '../utils/calcularPerfil';
 import { questions } from '../data/questions';
-import logo from '../assets/img/logo-nexa-transparente.png';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import Container from '../components/Container/Container';
+import NexaLogo from '../components/NexaLogo/NexaLogo';
+import Backdrop from '../components/Backdrop/Backdrop';
 import styles from './QuestionarioPage.module.css';
 
 export default function QuestionarioPage() {
@@ -43,21 +46,21 @@ export default function QuestionarioPage() {
 
   return (
     <div className={styles.quizPage}>
-      <div className={styles.quizBackground}>
-        <div className={styles.gridOverlay}></div>
-      </div>
+      <Backdrop />
 
-      <div className={styles.quizHeader}>
-        <Link to="/" className={styles.backButton}>
-          ← Voltar
-        </Link>
-        <div className={styles.logo}>
-                      <img src={logo} alt="NEXA" className={styles.logoImage} />             
-                      <span className={styles.logoDot}></span>
-                    </div>
-      </div>
+      <header className={styles.quizHeader}>
+        <Container className={styles.quizHeaderInner}>
+          <Link to="/" className={styles.backButton}>
+            <ArrowLeft size={18} aria-hidden="true" />
+            Voltar
+          </Link>
+          <Link to="/" aria-label="NEXA, página inicial">
+            <NexaLogo size="sm" />
+          </Link>
+        </Container>
+      </header>
 
-      <div className={styles.quizContainer}>
+      <Container className={styles.quizContainer}>
         <div className={styles.progressSection}>
           <div className={styles.progressInfo}>
             <span>Pergunta {currentQuestion + 1} de {questions.length}</span>
@@ -80,7 +83,7 @@ export default function QuestionarioPage() {
               >
                 <span className={styles.optionLetter}>{key}</span>
                 <span className={styles.optionText}>{value}</span>
-                <div className={styles.optionCheck}>✓</div>
+                <span className={styles.optionCheck} aria-hidden="true"><Check size={14} /></span>
               </button>
             ))}
           </div>
@@ -92,7 +95,8 @@ export default function QuestionarioPage() {
             onClick={handlePrevious}
             disabled={currentQuestion === 0}
           >
-            ← Anterior
+            <ArrowLeft size={18} aria-hidden="true" />
+            Anterior
           </button>
           
           <button
@@ -100,10 +104,11 @@ export default function QuestionarioPage() {
             onClick={handleNext}
             disabled={!selectedOption}
           >
-            {currentQuestion === questions.length - 1 ? 'Ver Resultado' : 'Próxima'} →
+            {currentQuestion === questions.length - 1 ? 'Ver Resultado' : 'Próxima'}
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
-      </div>
+      </Container>
     </div>
   );
 }

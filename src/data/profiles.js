@@ -1,3 +1,4 @@
+import { Server, Palette, ShieldCheck, ChartColumn, Target, Cloud } from 'lucide-react';
 import arquitetoPDF from '../assets/pdfs/trilha-arquiteto-sistemas.pdf';
 import artesaoPDF from '../assets/pdfs/trilha-artesao-experiencia.pdf';
 import guardiaoPDF from '../assets/pdfs/trilha-guardiao-cibernetico.pdf';
@@ -9,7 +10,7 @@ export const profiles = {
   'arquiteto-sistemas': {
     title: 'O Arquiteto de Sistemas',
     subtitle: 'Back-End Developer',
-    icon: '⚙️',
+    icon: Server,
     color: '#3b82f6',
     pdf: arquitetoPDF,
     welcome: {
@@ -140,7 +141,7 @@ export const profiles = {
   'artesao-experiencia': {
     title: 'O Artesão da Experiência',
     subtitle: 'Front-End Developer',
-    icon: '🎨',
+    icon: Palette,
     color: '#8b5cf6',
     pdf: artesaoPDF,
     welcome: {
@@ -280,7 +281,7 @@ export const profiles = {
   'guardiao-cibernetico': {
     title: 'O Guardião Cibernético',
     subtitle: 'Cybersecurity Analyst',
-    icon: '🛡️',
+    icon: ShieldCheck,
     color: '#ef4444',
     pdf: guardiaoPDF,
     welcome: {
@@ -421,7 +422,7 @@ export const profiles = {
   'cientista-dados': {
     title: 'O Cientista de Dados',
     subtitle: 'Data Scientist',
-    icon: '📊',
+    icon: ChartColumn,
     color: '#10b981',
     pdf: cientistaPDF,
     welcome: {
@@ -563,7 +564,7 @@ export const profiles = {
   'estrategista-produto': {
     title: 'O Estrategista de Produto',
     subtitle: 'Product Manager',
-    icon: '🎯',
+    icon: Target,
     color: '#f59e0b',
     pdf: estrategistaPDF,
     welcome: {
@@ -711,7 +712,7 @@ export const profiles = {
   'inovador-nuvem': {
     title: 'O Inovador em Nuvem',
     subtitle: 'Cloud/DevOps Engineer',
-    icon: '☁️',
+    icon: Cloud,
     color: '#06b6d4',
     pdf: inovadorPDF,
     welcome: {

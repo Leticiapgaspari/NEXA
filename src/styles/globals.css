@@ -6,18 +6,39 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Cores */
+  /* Cores: base */
   --color-bg: #0a192f;
   --color-surface: #112240;
   --color-navy-700: #1e3a8a;
-  --color-accent: #64ffda;
-  --color-accent-soft: #5eead4;
+
+  /* Cores: texto */
   --color-text: #e6f1ff;
   --color-text-soft: #ccd6f6;
   --color-text-muted: #8892b0;
 
-  /* Tipografia */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Cores: destaque (usar só em botões principais, links e no destaque do título) */
+  --color-accent: #64ffda;
+  --color-accent-soft: #5eead4;
+  --color-accent-tint: rgba(100, 255, 218, 0.1);
+
+  /* Cores: superfícies e bordas neutras */
+  --color-card: linear-gradient(135deg, rgba(30, 58, 138, 0.35) 0%, rgba(17, 34, 64, 0.55) 100%);
+  --color-subtle: rgba(204, 214, 246, 0.04);
+  --color-subtle-hover: rgba(204, 214, 246, 0.08);
+  --color-border: rgba(204, 214, 246, 0.12);
+  --color-border-strong: rgba(204, 214, 246, 0.24);
+
+  /* Tipografia: escala única 14 / 16 / 20 / 28 / 40 / 56 */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-sm: 0.875rem;  /* 14px: rótulos, legendas, metadados */
+  --text-base: 1rem;    /* 16px: corpo e botões */
+  --text-lg: 1.25rem;   /* 20px: títulos de card, subtítulos */
+  --text-xl: 1.75rem;   /* 28px: títulos de seção (mobile) */
+  --text-2xl: 2.5rem;   /* 40px: títulos de seção */
+  --text-3xl: 3.5rem;   /* 56px: título principal da página */
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
 
   /* Espaçamentos (base 4px) */
   --space-1: 0.25rem;
@@ -28,6 +49,12 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-pad: 48px;
+  --header-h: 72px;
 
   /* Raios */
   --radius-xs: 8px;
@@ -35,11 +62,24 @@
   --radius-md: 16px;
   --radius-lg: 20px;
   --radius-xl: 24px;
+  --radius-full: 999px;
 
   /* Sombras */
-  --shadow-accent-sm: 0 4px 15px rgba(100, 255, 218, 0.3);
+  --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.3);
+  --shadow-accent-sm: 0 4px 15px rgba(100, 255, 218, 0.25);
   --shadow-accent-md: 0 8px 25px rgba(100, 255, 218, 0.3);
-  --shadow-accent-lg: 0 12px 35px rgba(100, 255, 218, 0.5);
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 0.25s;
+}
+
+@media (max-width: 1023px) {
+  :root { --container-pad: 32px; }
+}
+
+@media (max-width: 767px) {
+  :root { --container-pad: 20px; }
 }
 
 /* ---------- Reset ---------- */
@@ -56,10 +96,61 @@ body {
 }
 
 /* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
 body {
   font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
   background-color: var(--color-bg);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Ícones (lucide-react): mesmo traço em todo o site */
+svg.lucide {
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

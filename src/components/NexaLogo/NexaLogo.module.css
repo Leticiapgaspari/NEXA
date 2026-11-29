@@ -1,0 +1,25 @@
+.logo {
+  color: var(--color-text);
+  overflow: visible;
+}
+
+.edges line {
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.4;
+}
+
+.nodes circle {
+  fill: currentColor;
+}
+
+.nodes .centerNode {
+  fill: var(--color-accent);
+}
+
+.wordmark {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linejoin: miter;
+}

@@ -1,7 +1,19 @@
 import { Link, useParams } from 'react-router-dom';
+import {
+  ArrowLeft, ArrowRight, Check, Star, Download, Clock, BookOpen, MonitorPlay,
+  Globe, Wrench, Users, ChevronRight,
+} from 'lucide-react';
+import Container from '../components/Container/Container';
+import Backdrop from '../components/Backdrop/Backdrop';
 import { profiles } from '../data/profiles';
 import styles from './PerfilPage.module.css';
-import layout from '../styles/layout.module.css';
+
+const SALARY_LABELS = {
+  internship: 'Estágio',
+  junior: 'Júnior',
+  mid: 'Pleno (2-4 anos)',
+  senior: 'Sênior',
+};
 
 export default function PerfilPage() {
   const { id } = useParams();
@@ -27,44 +39,42 @@ export default function PerfilPage() {
   if (!profile) {
     return (
       <div className={styles.profilePage}>
-        <div className={layout.container} style={{ textAlign: 'center', padding: '100px 20px' }}>
+        <Container className={styles.notFound}>
           <h1>Perfil não encontrado</h1>
           <p>O perfil que você está procurando não existe.</p>
-          <Link to="/">
-            <button  style={{ marginTop: '20px' }}>
-              Voltar ao início
-            </button>
+          <Link to="/" className={styles.btnSecondary}>
+            Voltar ao início
           </Link>
-        </div>
+        </Container>
       </div>
     );
   }
 
-  return (
-    
-    <div className={styles.profilePage}>
-      <div className={styles.profileBackground}>
-        <div className={styles.gridOverlay}></div>
-        <div className={styles.gradientOrb} style={{ background: profile.color || '#3b82f6' }}></div>
-      </div>
+  const ProfileIcon = profile.icon;
+  const hasPdf = profile.pdf && profile.pdf !== '#';
 
-      <div className={layout.container}>
+  return (
+    <div className={styles.profilePage} style={{ '--profile-color': profile.color }}>
+      <Backdrop glows={[{ color: profile.color }]} />
+
+      <Container className={styles.content}>
         <Link to="/" className={styles.backLink}>
-          ← Voltar ao início
+          <ArrowLeft size={18} aria-hidden="true" />
+          Voltar ao início
         </Link>
 
         <div className={styles.resultHeader}>
           <div className={styles.resultBadge}>Seu Resultado</div>
-          <div className={styles.profileIconLarge} style={{ background: profile.color || '#3b82f6' }}>
-            {profile.icon || '⚙️'}
+          <div className={styles.profileIconLarge}>
+            {ProfileIcon && <ProfileIcon size={48} aria-hidden="true" />}
           </div>
           <h1 className={styles.profileTitle}>{profile.title || 'Perfil Profissional'}</h1>
           <p className={styles.profileSubtitle}>{profile.subtitle || 'Desenvolvedor'}</p>
-          
+
           <div className={styles.welcomeSection}>
             <h2>{safeGet(profile, 'welcome.title', 'Parabéns!')}</h2>
             <p className={styles.welcomeDescription}>{safeGet(profile, 'welcome.description', 'Seu perfil foi identificado com sucesso.')}</p>
-            <div className={styles.superpowerBox} style={{ borderColor: profile.color || '#3b82f6' }}>
+            <div className={styles.superpowerBox}>
               <strong>Seu superpoder:</strong> {safeGet(profile, 'welcome.superpower', 'Habilidade única em resolver problemas complexos.')}
             </div>
           </div>
@@ -72,207 +82,148 @@ export default function PerfilPage() {
 
         <section className={styles.profileSection}>
           <h2 className={styles.sectionTitle}>Este é o Seu Mundo</h2>
-          
+
           <div className={styles.contentCard}>
             <h3>O que você vai fazer no dia a dia:</h3>
             <ul className={styles.tasksList}>
               {safeMap(profile.dailyTasks).map((task, index) => (
-                <li key={index}><span className={styles.bullet}>•</span>{task}</li>
+                <li key={index}><span className={styles.bullet} aria-hidden="true" />{task}</li>
               ))}
             </ul>
           </div>
 
-          <div className={`${layout.row} ${layout.g4} ${layout.mt4}`}>
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>Habilidades Técnicas Essenciais</h3>
-                <div className={styles.skillsBreakdown}>
-                  {safeObjectEntries(profile.technicalSkills).map(([category, skills]) => (
-                    <div key={category} className={styles.skillCategory}>
-                      <strong className={styles.skillCategoryTitle}>
-                        {category.charAt(0).toUpperCase() + category.slice(1)}:
-                      </strong>
-                      <p>
-                        {Array.isArray(skills) 
-                          ? skills.join(', ') 
-                          : typeof skills === 'string' 
-                            ? skills 
-                            : JSON.stringify(skills)
-                        }
-                      </p>
-                    </div>
-                  ))}
-                </div>
+          <div className={styles.grid2}>
+            <div className={styles.contentCard}>
+              <h3>Habilidades Técnicas Essenciais</h3>
+              <div className={styles.skillsBreakdown}>
+                {safeObjectEntries(profile.technicalSkills).map(([category, skills]) => (
+                  <div key={category} className={styles.skillCategory}>
+                    <strong className={styles.skillCategoryTitle}>
+                      {category.charAt(0).toUpperCase() + category.slice(1)}:
+                    </strong>
+                    <p>
+                      {Array.isArray(skills)
+                        ? skills.join(', ')
+                        : typeof skills === 'string'
+                          ? skills
+                          : JSON.stringify(skills)
+                      }
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>Habilidades Comportamentais</h3>
-                <ul className={styles.characteristicsList}>
-                  {safeMap(profile.behavioralSkills).map((skill, index) => (
-                    <li key={index}>
-                      <span className={styles.checkIcon} style={{ color: profile.color || '#3b82f6' }}>✓</span>
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className={styles.contentCard}>
+              <h3>Habilidades Comportamentais</h3>
+              <ul className={styles.characteristicsList}>
+                {safeMap(profile.behavioralSkills).map((skill, index) => (
+                  <li key={index}>
+                    <span className={styles.checkIcon} aria-hidden="true"><Check size={14} /></span>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          <div className={`${styles.contentCard} ${styles.spaced}`}>
+          <div className={styles.contentCard}>
             <h3>Por que essa área é incrível?</h3>
             <ul className={styles.amazingList}>
               {safeMap(profile.whyAmazing).map((reason, index) => (
-                <li key={index}><span className={styles.starIcon}>⭐</span>{reason}</li>
+                <li key={index}><Star size={20} className={styles.listIcon} aria-hidden="true" />{reason}</li>
               ))}
             </ul>
           </div>
         </section>
 
-<section className={`${styles.profileSection} ${styles.ctaDownload}`}>
-  <h2 className={styles.sectionTitle}>Sua Trilha de Imersão Básica (4 Semanas)</h2>
-  <p>Baixe o guia completo com a trilha detalhada de estudos para os próximos 30 dias</p>
-  
-  {/* Botão de Download do PDF CORRIGIDO */}
-  <a 
-    href={profile.pdf} 
-    download={`trilha-${id}.pdf`}
-    className={styles.btnDownload} 
-    style={{ 
-      background: profile.color || '#3b82f6',
-      textDecoration: 'none',
-      display: 'inline-block'
-    }}
-    onClick={(e) => {
-      // Verificar se o PDF existe
-      if (!profile.pdf || profile.pdf === '#') {
-        e.preventDefault();
-        alert(`A trilha para ${profile.title} estará disponível em breve!`);
-        return;
-      }
-      
-      // Tracking opcional
-      console.log(`Download iniciado: ${profile.title}`);
-      console.log(`PDF: ${profile.pdf}`);
-    }}
-  >
-    📥 Baixar Trilha Completa (PDF)
-  </a>
-  
-  {/* Mensagem se PDF não estiver disponível */}
-  {(!profile.pdf || profile.pdf === '#') && (
-    <div style={{ 
-      marginTop: '10px', 
-      color: '#666', 
-      fontSize: '0.9rem',
-      fontStyle: 'italic'
-    }}>
-      ⏳ A trilha para {profile.title} estará disponível em breve!
-    </div>
-  )}
-</section> 
+        <section className={`${styles.profileSection} ${styles.ctaDownload}`}>
+          <h2 className={styles.sectionTitle}>Sua Trilha de Imersão Básica (4 Semanas)</h2>
+          <p>Baixe o guia completo com a trilha detalhada de estudos para os próximos 30 dias</p>
+
+          <a
+            href={profile.pdf}
+            download={`trilha-${id}.pdf`}
+            className={styles.btnDownload}
+            onClick={(e) => {
+              if (!hasPdf) {
+                e.preventDefault();
+                alert(`A trilha para ${profile.title} estará disponível em breve!`);
+              }
+            }}
+          >
+            <Download size={20} aria-hidden="true" />
+            Baixar Trilha Completa (PDF)
+          </a>
+
+          {!hasPdf && (
+            <p className={styles.pdfSoon}>
+              <Clock size={16} aria-hidden="true" />
+              A trilha para {profile.title} estará disponível em breve!
+            </p>
+          )}
+        </section>
 
         <section className={styles.profileSection}>
           <h2 className={styles.sectionTitle}>Navegando pela Educação Formal</h2>
-          
-          <div className={`${layout.row} ${layout.g4}`}>
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>Graduações Recomendadas</h3>
-                <ul className={styles.educationList}>
-                  {safeMap(safeGet(profile, 'education.graduations')).map((grad, index) => (
-                    <li key={index}>{grad}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
 
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>Certificações de Mercado</h3>
+          <div className={styles.grid2}>
+            {[
+              ['Graduações Recomendadas', 'education.graduations'],
+              ['Certificações de Mercado', 'education.certifications'],
+              ['Cursos Técnicos & Profissionalizantes', 'education.courses'],
+              ['Bootcamps Intensivos', 'education.bootcamps'],
+            ].map(([title, path]) => (
+              <div key={path} className={styles.contentCard}>
+                <h3>{title}</h3>
                 <ul className={styles.educationList}>
-                  {safeMap(safeGet(profile, 'education.certifications')).map((cert, index) => (
-                    <li key={index}>{cert}</li>
+                  {safeMap(safeGet(profile, path)).map((item, index) => (
+                    <li key={index}>{item}</li>
                   ))}
                 </ul>
               </div>
-            </div>
-
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>Cursos Técnicos & Profissionalizantes</h3>
-                <ul className={styles.educationList}>
-                  {safeMap(safeGet(profile, 'education.courses')).map((course, index) => (
-                    <li key={index}>{course}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>Bootcamps Intensivos</h3>
-                <ul className={styles.educationList}>
-                  {safeMap(safeGet(profile, 'education.bootcamps')).map((bootcamp, index) => (
-                    <li key={index}>{bootcamp}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
         <section className={styles.profileSection}>
           <h2 className={styles.sectionTitle}>O Mercado e a Carreira</h2>
-          
+
           <div className={styles.contentCard}>
             <h3>Quem contrata profissionais dessa área:</h3>
             <div className={styles.companiesGrid}>
               {safeMap(safeGet(profile, 'market.whoHires')).map((company, index) => (
-                <div key={index} className={styles.companyTag} style={{ borderColor: profile.color || '#3b82f6' }}>
+                <div key={index} className={styles.companyTag}>
                   {company}
                 </div>
               ))}
             </div>
           </div>
 
-          <div className={`${layout.row} ${layout.g4} ${layout.mt4}`}>
-            <div className={layout.colLg4}>
-              <div className={`${styles.contentCard} ${styles.salaryCard}`}>
-                <h3>Cargos de Entrada</h3>
-                <ul>
-                  {safeMap(safeGet(profile, 'market.entryCareers')).map((career, index) => (
-                    <li key={index}>{career}</li>
-                  ))}
-                </ul>
-              </div>
+          <div className={styles.grid12}>
+            <div className={`${styles.contentCard} ${styles.salaryCard}`}>
+              <h3>Cargos de Entrada</h3>
+              <ul className={styles.educationList}>
+                {safeMap(safeGet(profile, 'market.entryCareers')).map((career, index) => (
+                  <li key={index}>{career}</li>
+                ))}
+              </ul>
             </div>
 
-            <div className={layout.colLg8}>
-              <div className={`${styles.contentCard} ${styles.salaryCard}`}>
-                <h3>Faixa Salarial de Entrada (Brasil 2024)</h3>
-                <div className={styles.salaryRanges}>
-                  {safeObjectEntries(safeGet(profile, 'market.salary', {})).map(([level, range]) => (
-                    <div key={level} className={styles.salaryItem}>
-                      <span className={styles.salaryLevel}>
-                        {level === 'internship' ? 'Estágio' : 
-                         level === 'junior' ? 'Júnior' : 
-                         level === 'mid' ? 'Pleno (2-4 anos)' : 
-                         level === 'senior' ? 'Sênior' : level}
-                      </span>
-                      <span className={styles.salaryRange} style={{ color: profile.color || '#3b82f6' }}>
-                        {range}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+            <div className={`${styles.contentCard} ${styles.salaryCard}`}>
+              <h3>Faixa Salarial de Entrada (Brasil 2024)</h3>
+              <div className={styles.salaryRanges}>
+                {safeObjectEntries(safeGet(profile, 'market.salary', {})).map(([level, range]) => (
+                  <div key={level} className={styles.salaryItem}>
+                    <span className={styles.salaryLevel}>{SALARY_LABELS[level] || level}</span>
+                    <span className={styles.salaryRange}>{range}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
-          <div className={`${styles.contentCard} ${styles.spaced}`}>
+          <div className={styles.contentCard}>
             <h3>Como se preparar para a primeira vaga:</h3>
             <ol className={styles.preparationList}>
               {safeMap(safeGet(profile, 'market.preparation')).map((prep, index) => (
@@ -284,76 +235,50 @@ export default function PerfilPage() {
 
         <section className={styles.profileSection}>
           <h2 className={styles.sectionTitle}>Recursos NEXA Recomendados</h2>
-          
-          <div className={`${layout.row} ${layout.g4}`}>
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>📚 Livros Fundamentais</h3>
-                <ul className={styles.resourcesList}>
-                  {safeMap(safeGet(profile, 'resources.books')).map((book, index) => (
-                    <li key={index}>{book}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
 
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>🎥 Canais do YouTube</h3>
+          <div className={styles.grid2}>
+            {[
+              ['Livros Fundamentais', BookOpen, safeGet(profile, 'resources.books')],
+              ['Canais do YouTube', MonitorPlay, safeGet(profile, 'resources.youtube')],
+              ['Blogs e Fóruns', Globe,
+                safeGet(profile, 'resources.blogs') ||
+                safeGet(profile, 'resources.platforms') ||
+                safeGet(profile, 'resources.newsletters')],
+              ['Ferramentas Essenciais', Wrench, safeGet(profile, 'resources.tools')],
+            ].map(([title, Icon, items]) => (
+              <div key={title} className={styles.contentCard}>
+                <h3 className={styles.iconTitle}>
+                  <Icon size={20} aria-hidden="true" />
+                  {title}
+                </h3>
                 <ul className={styles.resourcesList}>
-                  {safeMap(safeGet(profile, 'resources.youtube')).map((channel, index) => (
-                    <li key={index}>{channel}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>🌐 Blogs e Fóruns</h3>
-                <ul className={styles.resourcesList}>
-                  {safeMap(
-                    safeGet(profile, 'resources.blogs') || 
-                    safeGet(profile, 'resources.platforms') || 
-                    safeGet(profile, 'resources.newsletters')
-                  ).map((item, index) => (
+                  {safeMap(items).map((item, index) => (
                     <li key={index}>{item}</li>
                   ))}
                 </ul>
               </div>
-            </div>
-
-            <div className={layout.colLg6}>
-              <div className={styles.contentCard}>
-                <h3>🛠️ Ferramentas Essenciais</h3>
-                <ul className={styles.resourcesList}>
-                  {safeMap(safeGet(profile, 'resources.tools')).map((tool, index) => (
-                    <li key={index}>{tool}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
         <section className={styles.profileSection}>
           <h2 className={styles.sectionTitle}>Próximos Passos na Sua Jornada</h2>
-          
+
           <div className={styles.contentCard}>
             <h3>Após dominar o básico, explore:</h3>
             <ul className={styles.nextStepsList}>
               {safeMap(safeGet(profile, 'nextSteps.advanced')).map((step, index) => (
-                <li key={index}><span className={styles.arrowIcon}>→</span>{step}</li>
+                <li key={index}><ChevronRight size={18} className={styles.listIcon} aria-hidden="true" />{step}</li>
               ))}
             </ul>
           </div>
 
           {safeGet(profile, 'nextSteps.specializations') && (
-            <div className={`${styles.contentCard} ${styles.spaced}`}>
+            <div className={styles.contentCard}>
               <h3>Especializações Possíveis:</h3>
               <div className={styles.specializationsGrid}>
                 {safeMap(safeGet(profile, 'nextSteps.specializations')).map((spec, index) => (
-                  <div key={index} className={styles.specializationCard} style={{ borderLeftColor: profile.color || '#3b82f6' }}>
+                  <div key={index} className={styles.specializationCard}>
                     {spec}
                   </div>
                 ))}
@@ -361,18 +286,17 @@ export default function PerfilPage() {
             </div>
           )}
 
-          <div className={`${styles.contentCard} ${styles.spaced}`}>
+          <div className={styles.contentCard}>
             <h3>Comunidades para se conectar:</h3>
             <ul className={styles.communitiesList}>
               {safeMap(safeGet(profile, 'nextSteps.communities')).map((community, index) => (
-                <li key={index}><span className={styles.communityIcon}>👥</span>{community}</li>
+                <li key={index}><Users size={18} className={styles.listIcon} aria-hidden="true" />{community}</li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className={styles.quoteSection} style={{ borderColor: profile.color || '#3b82f6' }}>
-          
+        <section className={styles.quoteSection}>
           <p className={styles.quoteText}>{profile.quote || 'Sua jornada na tecnologia começa aqui. Aproveite cada passo!'}</p>
           <div className={styles.quoteAuthor}>Equipe NEXA</div>
           <div className={styles.quoteContact}>www.nexatech.com | contato@nexatech.com</div>
@@ -382,20 +306,19 @@ export default function PerfilPage() {
           <h2>Pronto para começar sua jornada?</h2>
           <p>Compartilhe seu resultado e inspire outras pessoas a descobrirem seus perfis!</p>
           <div className={styles.shareButtons}>
-            <button className={styles.btnShare} style={{ background: profile.color || '#3b82f6' }}>
+            <button className={styles.btnShare}>
               Compartilhar no LinkedIn
             </button>
-            <button className={styles.btnShare} style={{ background: profile.color || '#3b82f6' }}>
+            <button className={styles.btnShare}>
               Compartilhar no Twitter
             </button>
-            <Link to="/questionario">
-              <button className={`${styles.btnShare} ${styles.btnSecondary}`}>
-                Refazer o Teste
-              </button>
+            <Link to="/questionario" className={styles.btnSecondary}>
+              Refazer o Teste
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>
-      </div>
+      </Container>
     </div>
   );
 }
