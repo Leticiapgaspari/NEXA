@@ -1,5 +1,7 @@
 # NEXA · Descubra sua carreira em tecnologia
 
+Projeto da Global Solution FIAP 2025/2 · Engenharia de Software
+
 Teste vocacional para quem quer entrar na área de tecnologia: a pessoa responde 10 perguntas, descobre qual de 6 perfis de carreira combina com ela e baixa uma trilha de estudos de 4 semanas em PDF.
 
 **Acesse:** [nexa-tau-blue.vercel.app](https://nexa-tau-blue.vercel.app)
