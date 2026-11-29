@@ -17,9 +17,9 @@
 
 .navbar.scrolled {
   padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
   background: rgba(10, 25, 47, 0.92);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-border);
 }
 
 .navbarContent {
@@ -68,74 +68,61 @@
 }
 
 /* ==========================================================================
-   Botões (destaque = verde-água)
+   Botões: um só estilo base, usado em <Link> e <a>
    ========================================================================== */
-.btnCta,
-.btnPrimaryLarge,
-.btnCtaLarge {
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  border: none;
-  background: var(--color-accent);
-  color: var(--color-bg);
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--text-base);
   font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  box-shadow: var(--shadow-accent-sm);
-  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease),
+    background var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
 
-.btnCta:hover,
-.btnPrimaryLarge:hover,
-.btnCtaLarge:hover {
+.btnPrimary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  box-shadow: var(--shadow-accent-sm);
+}
+
+.btnPrimary:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-accent-md);
 }
 
-.btnCta {
-  padding: var(--space-3) var(--space-6);
+.btnSecondary {
+  border-color: var(--color-border-strong);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.btnSecondary:hover {
+  border-color: var(--color-text-muted);
+  background: var(--color-subtle-hover);
+}
+
+.btnSmall {
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-xs);
   font-size: var(--text-sm);
 }
 
-.btnPrimaryLarge,
-.btnSecondaryLarge {
-  padding: var(--space-4) var(--space-8);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-base);
-}
-
-.btnPrimaryLarge .arrow {
+.arrow {
   transition: transform var(--duration) var(--ease);
 }
 
-.btnPrimaryLarge:hover .arrow {
+.btn:hover .arrow {
   transform: translateX(4px);
-}
-
-.btnSecondaryLarge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  background: transparent;
-  color: var(--color-text);
-  border: 1px solid var(--color-border-strong);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
-}
-
-.btnSecondaryLarge:hover {
-  background: var(--color-subtle-hover);
-  border-color: var(--color-text-muted);
-}
-
-.btnCtaLarge {
-  padding: var(--space-4) var(--space-12);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-base);
-  margin-bottom: var(--space-12);
 }
 
 /* ==========================================================================
@@ -153,6 +140,7 @@
   grid-template-columns: 1fr;
   align-items: center;
   min-height: 100vh;
+  min-height: 100svh;
   padding-top: var(--space-24);
   padding-bottom: var(--space-16);
 }
@@ -161,7 +149,7 @@
   max-width: 560px;
 }
 
-.badgeNew {
+.badge {
   display: inline-block;
   margin-bottom: var(--space-6);
   padding: var(--space-1) var(--space-3);
@@ -199,31 +187,29 @@
 .ctaButtons {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   margin-bottom: var(--space-12);
   animation: slideUp 0.6s var(--ease) 0.3s backwards;
 }
 
-.ctaButtons > * {
-  width: 100%;
-}
-
-.ctaButtons button {
-  width: 100%;
-  justify-content: center;
-}
-
 .stats {
+  --stats-gap: var(--space-4);
   display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--stats-gap);
   animation: slideUp 0.6s var(--ease) 0.45s backwards;
 }
 
+/* número em cima, rótulo embaixo (no HTML o <dt> vem primeiro) */
 .statItem {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: var(--space-1);
+}
+
+.statItem + .statItem {
+  padding-left: var(--stats-gap);
+  border-left: 1px solid var(--color-border-strong);
 }
 
 .statNumber {
@@ -238,25 +224,26 @@
   font-size: var(--text-sm);
 }
 
-.statDivider {
-  display: none;
-  width: 1px;
-  height: 40px;
-  background: var(--color-border-strong);
-}
-
-/* Visual do hero (só em telas grandes) */
+/* Visual: círculo central com 4 chips em órbita (só em telas largas) */
 .heroVisual {
-  position: relative;
   display: none;
-  height: 600px;
   align-items: center;
   justify-content: center;
+  height: 520px;
+}
+
+.orbit {
+  --orbit-x: 190px;
+  --orbit-y: 150px;
+  position: relative;
+  width: 0;
+  height: 0;
 }
 
 .centralCircle {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -265,6 +252,7 @@
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-navy-700) 0%, var(--color-surface) 100%);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--color-border);
+  transform: translate(-50%, -50%);
 }
 
 .pulseRing {
@@ -272,11 +260,11 @@
   inset: -20px;
   border: 1px solid var(--color-border-strong);
   border-radius: 50%;
-  animation: pulseRing 3s ease-out infinite;
 }
 
 .ring2 {
-  animation-delay: 1.5s;
+  inset: -44px;
+  border-color: var(--color-border);
 }
 
 .centralText {
@@ -286,34 +274,38 @@
   letter-spacing: 0.08em;
 }
 
-.floatingCard {
+/* cada chip fica centrado num ponto da órbita, fora dos anéis */
+.chipSlot {
   position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+}
+
+.slot1 { --x: calc(var(--orbit-x) * -1); --y: calc(var(--orbit-y) * -1); }
+.slot2 { --x: var(--orbit-x);            --y: calc(var(--orbit-y) * -1); }
+.slot3 { --x: var(--orbit-x);            --y: var(--orbit-y); }
+.slot4 { --x: calc(var(--orbit-x) * -1); --y: var(--orbit-y); }
+
+.chip {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-6);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgba(17, 34, 64, 0.85);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  animation: float 3s ease-in-out infinite;
-}
-
-.cardIcon {
-  color: var(--color-text-soft);
-}
-
-.cardText {
+  background: rgba(17, 34, 64, 0.9);
   color: var(--color-text);
   font-size: var(--text-sm);
   font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
 }
 
-.card1 { top: 10%; right: 20%; animation-delay: 0s; }
-.card2 { top: 40%; right: 5%; animation-delay: 0.5s; }
-.card3 { bottom: 30%; right: 15%; animation-delay: 1s; }
-.card4 { bottom: 10%; right: 40%; animation-delay: 1.5s; }
+.chipIcon {
+  color: var(--color-text-soft);
+}
 
 /* ==========================================================================
    Seções
@@ -343,64 +335,56 @@
 }
 
 /* Como funciona */
-.stepsContainer {
-  --steps-gap: var(--space-12);
+.steps {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--steps-gap);
+  gap: var(--space-6);
+  list-style: none;
 }
 
-.stepItem {
-  position: relative;
+.stepCard {
   padding: var(--space-8);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-card);
-  transition: transform var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
 
-.stepItem:hover {
-  transform: translateY(-6px);
-  border-color: var(--color-border-strong);
+.stepTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+
+.stepIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-subtle);
+  color: var(--color-text);
 }
 
 .stepNumber {
-  position: absolute;
-  top: -16px;
-  left: var(--space-8);
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: transparent;
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
 }
 
-.stepContent h3 {
-  margin-bottom: var(--space-3);
+.stepTitle {
+  margin-bottom: var(--space-2);
   color: var(--color-text);
   font-size: var(--text-lg);
   font-weight: 600;
 }
 
-.stepContent p {
+.stepText {
   color: var(--color-text-muted);
-}
-
-.stepIcon {
-  margin-top: var(--space-6);
-  color: var(--color-text-soft);
-}
-
-/* seta no vão entre os cards: para baixo no mobile, para a direita no desktop */
-.stepConnector {
-  position: absolute;
-  top: calc(var(--steps-gap) / -2);
-  left: 50%;
-  display: flex;
-  color: var(--color-text-muted);
-  transform: translate(-50%, -50%) rotate(90deg);
 }
 
 /* Perfis */
@@ -412,75 +396,108 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-6);
+  list-style: none;
 }
 
 .profileCard {
   position: relative;
-  height: 100%;
-  padding: var(--space-8);
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-card);
-  text-align: center;
-  transition: transform var(--duration) var(--ease), border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  transition: transform var(--duration) var(--ease), border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
 }
 
-.profileCard::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--profile-color) 0%, transparent 100%);
-  opacity: 0;
-  transition: opacity var(--duration) var(--ease);
-}
-
-.profileCard:hover {
-  transform: translateY(-6px);
+.profileCard:hover,
+.profileCard:focus-within {
+  transform: translateY(-4px);
   border-color: var(--profile-color);
   box-shadow: var(--shadow-card);
 }
 
-.profileCard:hover::before {
-  opacity: 0.08;
-}
-
-.profileIconWrapper {
-  position: relative;
-  z-index: 1;
+.profileHeader {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
-  margin: 0 auto var(--space-6);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 50%;
-  background: var(--color-subtle);
-  color: var(--profile-color);
-  transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
-.profileCard:hover .profileIconWrapper {
-  border-color: var(--profile-color);
-  background: var(--profile-color);
-  color: var(--color-bg);
+.profileIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--profile-color) 16%, transparent);
+  color: var(--profile-color);
 }
 
 .profileTitle {
-  position: relative;
-  z-index: 1;
-  margin-bottom: var(--space-2);
   color: var(--color-text);
   font-size: var(--text-lg);
   font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
+/* o botão cobre o card inteiro (::after), então qualquer clique abre a prévia */
+.profileButton {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profileButton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.profileButton:focus-visible {
+  outline: none;
+}
+
+.profileCard:has(.profileButton:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.profileRole {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .profileDescription {
-  position: relative;
-  z-index: 1;
-  color: var(--color-text-muted);
+  flex: 1;
+  margin-bottom: var(--space-4);
+  color: var(--color-text-soft);
   font-size: var(--text-sm);
+}
+
+.profileMore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.profileMore svg {
+  transition: transform var(--duration) var(--ease);
+}
+
+.profileCard:hover .profileMore svg {
+  transform: translateX(4px);
 }
 
 /* CTA final */
@@ -489,7 +506,10 @@
 }
 
 .ctaContent {
-  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
   margin: 0 auto;
   text-align: center;
 }
@@ -512,7 +532,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-4) var(--space-8);
+  gap: var(--space-3) var(--space-8);
+  margin-top: var(--space-8);
   list-style: none;
 }
 
@@ -561,8 +582,8 @@
   list-style: none;
 }
 
-.footerLinks li {
-  margin-bottom: var(--space-2);
+.footerLinks li + li {
+  margin-top: var(--space-2);
 }
 
 .footerLinks a {
@@ -576,23 +597,21 @@
   color: var(--color-accent);
 }
 
-.footerContact {
-  margin-bottom: var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
 .socialLinks {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  list-style: none;
 }
 
 .socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text-soft);
   font-size: var(--text-sm);
   text-decoration: none;
   transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
@@ -613,8 +632,36 @@
 }
 
 /* ==========================================================================
-   Animações
+   Animações (desligadas para quem prefere menos movimento)
    ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .chip {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .slot2 .chip { animation-delay: -1.5s; }
+  .slot3 .chip { animation-delay: -3s; }
+  .slot4 .chip { animation-delay: -4.5s; }
+
+  .pulseRing {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  .ring2 {
+    animation-delay: -2s;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.03); }
+}
+
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -623,16 +670,6 @@
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes pulseRing {
-  0% { transform: scale(0.9); opacity: 0.8; }
-  100% { transform: scale(1.3); opacity: 0; }
 }
 
 /* ==========================================================================
@@ -656,19 +693,8 @@
     flex-wrap: wrap;
   }
 
-  .ctaButtons > *,
-  .ctaButtons button {
-    width: auto;
-  }
-
   .stats {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-8);
-  }
-
-  .statDivider {
-    display: block;
+    --stats-gap: var(--space-8);
   }
 
   .sectionTitle,
@@ -686,7 +712,7 @@
   }
 
   .footerGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 2fr 1fr 1fr;
   }
 }
 
@@ -704,17 +730,29 @@
     display: flex;
   }
 
-  .stepsContainer {
+  .steps {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .stepConnector {
-    top: 50%;
-    left: calc(var(--steps-gap) / -2);
-    transform: translate(-50%, -50%);
   }
 
   .profilesGrid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* órbita menor entre 992 e 1199px, para os chips caberem na coluna */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .orbit {
+    --orbit-x: 150px;
+    --orbit-y: 150px;
+  }
+
+  .centralCircle {
+    width: 160px;
+    height: 160px;
+  }
+
+  .slot1,
+  .slot4 {
+    --x: calc(var(--orbit-x) * -1 + 10px);
   }
 }
