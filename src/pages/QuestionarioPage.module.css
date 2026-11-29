@@ -8,10 +8,10 @@
    Header
    ========================================================================== */
 .quizHeader {
-  position: fixed;
-  inset: 0 0 auto;
+  position: sticky;
+  top: 0;
   z-index: 100;
-  padding: var(--space-6) 0;
+  padding: var(--space-3) 0;
   border-bottom: 1px solid var(--color-border);
   background: rgba(10, 25, 47, 0.95);
   backdrop-filter: blur(10px);
@@ -21,6 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 40px;
 }
 
 .backButton {
@@ -45,8 +46,8 @@
   position: relative;
   z-index: 1;
   max-width: calc(800px + 2 * var(--container-pad));
-  padding-top: 8rem;
-  padding-bottom: var(--space-16);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-12);
 }
 
 .progressSection {
@@ -93,6 +94,31 @@
   color: var(--color-text);
   font-size: var(--text-lg);
   font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
+/* o foco vai para o enunciado só para leitores de tela anunciarem a pergunta */
+.questionText:focus {
+  outline: none;
+}
+
+/* transição entre perguntas (o global desliga com prefers-reduced-motion) */
+.enterForward {
+  animation: enterForward 0.35s var(--ease);
+}
+
+.enterBack {
+  animation: enterBack 0.35s var(--ease);
+}
+
+@keyframes enterForward {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes enterBack {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: none; }
 }
 
 .optionsGrid {
@@ -122,6 +148,11 @@
   border-color: var(--color-border-strong);
   background: var(--color-subtle-hover);
   transform: translateX(4px);
+}
+
+.optionButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .optionButton.selected {
@@ -223,10 +254,53 @@
   box-shadow: var(--shadow-accent-md);
 }
 
+/* última pergunta respondida: chama atenção para "Ver resultado" */
+.btnReady {
+  animation: ready 1.6s ease-in-out 2;
+}
+
+@keyframes ready {
+  0%, 100% { box-shadow: var(--shadow-accent-sm); }
+  50% { box-shadow: 0 0 0 6px rgba(100, 255, 218, 0.18), var(--shadow-accent-md); }
+}
+
+/* dica de atalhos: só faz sentido com teclado físico */
+.hint {
+  display: none;
+  margin-top: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.hint kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--color-subtle);
+  color: var(--color-text-soft);
+  font-family: inherit;
+  font-size: 0.85em;
+  text-align: center;
+}
+
 /* ==========================================================================
    Breakpoints
    ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .hint {
+    display: block;
+  }
+}
+
 @media (min-width: 768px) {
+  .quizContainer {
+    padding-top: var(--space-12);
+  }
+
   .questionCard {
     padding: var(--space-12);
   }
