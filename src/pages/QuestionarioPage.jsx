@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { calcularPerfil } from '../utils/calcularPerfil';
 import { questions } from '../data/questions';
 import Container from '../components/Container/Container';
-import NexaLogo from '../components/NexaLogo/NexaLogo';
+import TopBar from '../components/TopBar/TopBar';
 import Backdrop from '../components/Backdrop/Backdrop';
 import styles from './QuestionarioPage.module.css';
 
@@ -100,17 +100,7 @@ export default function QuestionarioPage() {
     <div className={styles.quizPage}>
       <Backdrop />
 
-      <header className={styles.quizHeader}>
-        <Container className={styles.quizHeaderInner}>
-          <Link to="/" className={styles.backButton}>
-            <ArrowLeft size={18} aria-hidden="true" />
-            Sair do teste
-          </Link>
-          <Link to="/" aria-label="NEXA, página inicial">
-            <NexaLogo size="sm" />
-          </Link>
-        </Container>
-      </header>
+      <TopBar backLabel="Sair do teste" />
 
       <Container as="main" className={styles.quizContainer}>
         <div className={styles.progressSection}>

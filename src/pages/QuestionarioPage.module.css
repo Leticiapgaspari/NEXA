@@ -5,41 +5,6 @@
 }
 
 /* ==========================================================================
-   Header
-   ========================================================================== */
-.quizHeader {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--color-border);
-  background: rgba(10, 25, 47, 0.95);
-  backdrop-filter: blur(10px);
-}
-
-.quizHeaderInner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 40px;
-}
-
-.backButton {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-accent);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform var(--duration) var(--ease);
-}
-
-.backButton:hover {
-  transform: translateX(-4px);
-}
-
-/* ==========================================================================
    Conteúdo
    ========================================================================== */
 .quizContainer {

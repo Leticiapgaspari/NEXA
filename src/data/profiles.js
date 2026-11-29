@@ -84,11 +84,6 @@ export const profiles = {
         'Estagiário em Desenvolvimento',
         'Desenvolvedor de Software Trainee'
       ],
-      salary: {
-        internship: 'R$ 1.500 - R$ 2.500',
-        junior: 'R$ 3.000 - R$ 5.500',
-        mid: 'R$ 6.000 - R$ 10.000'
-      },
       preparation: [
         'GitHub Ativo: Mantenha seus projetos da trilha no GitHub',
         'LinkedIn: Crie um perfil técnico destacando suas habilidades',
@@ -215,11 +210,6 @@ export const profiles = {
         'Estagiário em Desenvolvimento Web',
         'UI Developer Trainee'
       ],
-      salary: {
-        internship: 'R$ 1.500 - R$ 2.800',
-        junior: 'R$ 3.200 - R$ 5.800',
-        mid: 'R$ 6.000 - R$ 11.000'
-      },
       preparation: [
         'Portfólio Visual: Seu site é seu cartão de visitas',
         'GitHub Ativo: Mostre seu código e evolução',
@@ -357,11 +347,6 @@ export const profiles = {
         'Analista de Vulnerabilidade Júnior',
         'Security Monitor'
       ],
-      salary: {
-        internship: 'R$ 2.000 - R$ 3.500',
-        junior: 'R$ 4.500 - R$ 7.500',
-        mid: 'R$ 8.000 - R$ 14.000'
-      },
       preparation: [
         'Laboratório Prático: Mantenha um home lab para experimentos',
         'Certificações: Comece com Security+ ou equivalente',
@@ -500,11 +485,6 @@ export const profiles = {
         'Estagiário em Data Science',
         'Business Intelligence Analyst'
       ],
-      salary: {
-        internship: 'R$ 2.500 - R$ 4.000',
-        junior: 'R$ 5.000 - R$ 8.000',
-        mid: 'R$ 9.000 - R$ 15.000'
-      },
       preparation: [
         'Portfólio de Projetos: Kaggle e GitHub com análises completas',
         'LinkedIn Especializado: Destaque projetos e habilidades técnicas',
@@ -642,11 +622,6 @@ export const profiles = {
         'Junior Product Manager',
         'Business Analyst com foco em produto'
       ],
-      salary: {
-        junior: 'R$ 6.000 - R$ 10.000',
-        mid: 'R$ 11.000 - R$ 18.000',
-        senior: 'R$ 19.000 - R$ 30.000+'
-      },
       preparation: [
         'Case Studies: Documente análises de produtos existentes',
         'Network Estratégico: Conecte-se com PMs no LinkedIn',
@@ -789,11 +764,6 @@ export const profiles = {
         'Systems Administrator',
         'Site Reliability Engineer (SRE) Júnior'
       ],
-      salary: {
-        junior: 'R$ 5.000 - R$ 8.000',
-        mid: 'R$ 9.000 - R$ 15.000',
-        senior: 'R$ 16.000 - R$ 25.000+'
-      },
       preparation: [
         'Laboratório Cloud: Use free tiers para experimentar',
         'GitHub Técnico: Mostre scripts e projetos de automação',

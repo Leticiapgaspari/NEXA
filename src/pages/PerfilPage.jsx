@@ -1,324 +1,313 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  ArrowLeft, ArrowRight, Check, Star, Download, Clock, BookOpen, MonitorPlay,
-  Globe, Wrench, Users, ChevronRight,
+  ArrowRight, Check, Download, RotateCcw, Briefcase, Wrench, GraduationCap,
+  TrendingUp, BookOpen, Linkedin, Link2, Sparkles,
 } from 'lucide-react';
+import TopBar from '../components/TopBar/TopBar';
 import Container from '../components/Container/Container';
 import Backdrop from '../components/Backdrop/Backdrop';
+import Tabs from '../components/Tabs/Tabs';
+import ProfilePreview from '../components/ProfilePreview/ProfilePreview';
 import { profiles } from '../data/profiles';
 import styles from './PerfilPage.module.css';
 
-const SALARY_LABELS = {
-  internship: 'Estágio',
-  junior: 'Júnior',
-  mid: 'Pleno (2-4 anos)',
-  senior: 'Sênior',
+// rótulos em português para as categorias de habilidades técnicas dos dados
+const SKILL_LABELS = {
+  languages: 'Linguagens', base: 'Base', frameworks: 'Frameworks', preprocessors: 'Pré-processadores',
+  databases: 'Bancos de dados', apis: 'APIs', tools: 'Ferramentas', concepts: 'Conceitos',
+  systems: 'Sistemas', networks: 'Redes', programming: 'Programação', scripting: 'Scripting',
+  statistics: 'Estatística', ml: 'Machine Learning', visualization: 'Visualização',
+  analytics: 'Análise de dados', methodologies: 'Metodologias', prototyping: 'Prototipação',
+  cloud: 'Nuvem', containers: 'Contêineres', iac: 'Infraestrutura como código', cicd: 'CI/CD',
 };
+
+const asList = (value) => (Array.isArray(value) ? value : []);
+
+// logo do X (o lucide não tem o ícone novo)
+function XIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.72H5.58L16.67 19.2Z" />
+    </svg>
+  );
+}
+
+function InfoCard({ title, children, wide = false }) {
+  return (
+    <section className={`${styles.card} ${wide ? styles.cardWide : ''}`}>
+      <h3 className={styles.cardTitle}>{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+function BulletList({ items }) {
+  return (
+    <ul className={styles.list}>
+      {asList(items).map((item) => <li key={item}>{item}</li>)}
+    </ul>
+  );
+}
+
+function TagList({ items }) {
+  return (
+    <ul className={styles.tags}>
+      {asList(items).map((item) => <li key={item}>{item}</li>)}
+    </ul>
+  );
+}
+
+function buildTabs(profile) {
+  const { education = {}, market = {}, resources = {}, nextSteps = {} } = profile;
+  const reading = resources.blogs
+    ? ['Blogs e fóruns', resources.blogs]
+    : resources.platforms
+      ? ['Plataformas', resources.platforms]
+      : ['Newsletters', resources.newsletters];
+
+  return [
+    {
+      id: 'dia-a-dia',
+      label: 'Dia a dia',
+      icon: Briefcase,
+      content: (
+        <>
+          <p className={styles.intro}>{profile.welcome.description}</p>
+          <div className={styles.grid}>
+            <InfoCard title="O que você vai fazer">
+              <BulletList items={profile.dailyTasks} />
+            </InfoCard>
+            <InfoCard title="Por que essa área vale a pena">
+              <BulletList items={profile.whyAmazing} />
+            </InfoCard>
+          </div>
+          {profile.quote && <blockquote className={styles.quote}>{profile.quote}</blockquote>}
+        </>
+      ),
+    },
+    {
+      id: 'habilidades',
+      label: 'Habilidades',
+      icon: Wrench,
+      content: (
+        <div className={styles.grid}>
+          <InfoCard title="Habilidades técnicas">
+            <dl className={styles.skills}>
+              {Object.entries(profile.technicalSkills || {}).map(([category, skills]) => (
+                <div key={category}>
+                  <dt>{SKILL_LABELS[category] || category}</dt>
+                  <dd><TagList items={Array.isArray(skills) ? skills : [skills]} /></dd>
+                </div>
+              ))}
+            </dl>
+          </InfoCard>
+          <InfoCard title="Habilidades comportamentais">
+            <ul className={styles.checkList}>
+              {asList(profile.behavioralSkills).map((skill) => (
+                <li key={skill}>
+                  <span className={styles.checkIcon} aria-hidden="true"><Check size={14} /></span>
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </InfoCard>
+        </div>
+      ),
+    },
+    {
+      id: 'formacao',
+      label: 'Formação',
+      icon: GraduationCap,
+      content: (
+        <div className={styles.grid}>
+          <InfoCard title="Graduações"><BulletList items={education.graduations} /></InfoCard>
+          <InfoCard title="Certificações"><BulletList items={education.certifications} /></InfoCard>
+          {education.courses && <InfoCard title="Cursos técnicos e livres"><BulletList items={education.courses} /></InfoCard>}
+          {education.bootcamps && <InfoCard title="Bootcamps"><BulletList items={education.bootcamps} /></InfoCard>}
+          {education.postgraduate && <InfoCard title="Pós-graduação"><BulletList items={education.postgraduate} /></InfoCard>}
+          <InfoCard title="Depois do básico"><BulletList items={nextSteps.advanced} /></InfoCard>
+          {nextSteps.specializations && (
+            <InfoCard title="Especializações possíveis" wide>
+              <TagList items={nextSteps.specializations} />
+            </InfoCard>
+          )}
+        </div>
+      ),
+    },
+    {
+      id: 'mercado',
+      label: 'Mercado',
+      icon: TrendingUp,
+      content: (
+        <div className={styles.grid}>
+          <InfoCard title="Quem contrata" wide><TagList items={market.whoHires} /></InfoCard>
+          <InfoCard title="Cargos de entrada"><BulletList items={market.entryCareers} /></InfoCard>
+          <InfoCard title="Como se preparar para a primeira vaga">
+            <ol className={styles.steps}>
+              {asList(market.preparation).map((item) => <li key={item}>{item}</li>)}
+            </ol>
+          </InfoCard>
+          {nextSteps.transition && (
+            <InfoCard title="Vindo de outra área" wide><BulletList items={nextSteps.transition} /></InfoCard>
+          )}
+        </div>
+      ),
+    },
+    {
+      id: 'recursos',
+      label: 'Recursos',
+      icon: BookOpen,
+      content: (
+        <div className={styles.grid}>
+          <InfoCard title="Livros"><BulletList items={resources.books} /></InfoCard>
+          <InfoCard title="Canais do YouTube"><BulletList items={resources.youtube} /></InfoCard>
+          <InfoCard title={reading[0]}><BulletList items={reading[1]} /></InfoCard>
+          <InfoCard title="Ferramentas"><BulletList items={resources.tools} /></InfoCard>
+          <InfoCard title="Comunidades"><BulletList items={nextSteps.communities} /></InfoCard>
+          {nextSteps.projects && <InfoCard title="Projetos para praticar"><BulletList items={nextSteps.projects} /></InfoCard>}
+        </div>
+      ),
+    },
+  ];
+}
 
 export default function PerfilPage() {
   const { id } = useParams();
   const profile = profiles[id];
+  const [copied, setCopied] = useState(false);
+  const [previewId, setPreviewId] = useState(null);
 
-  // Safe data access functions
-  const safeMap = (array, fallback = []) => {
-    return Array.isArray(array) ? array : fallback;
-  };
-
-  const safeObjectEntries = (obj, fallback = []) => {
-    return obj && typeof obj === 'object' ? Object.entries(obj) : fallback;
-  };
-
-  const safeGet = (obj, path, fallback = '') => {
-    try {
-      return path.split('.').reduce((current, key) => current?.[key], obj) || fallback;
-    } catch {
-      return fallback;
-    }
-  };
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [id]);
 
   if (!profile) {
     return (
-      <div className={styles.profilePage}>
-        <Container className={styles.notFound}>
+      <div className={styles.page}>
+        <TopBar />
+        <Container as="main" className={styles.notFound}>
           <h1>Perfil não encontrado</h1>
           <p>O perfil que você está procurando não existe.</p>
-          <Link to="/" className={styles.btnSecondary}>
-            Voltar ao início
-          </Link>
+          <Link to="/" className={`${styles.btn} ${styles.btnSecondary}`}>Voltar ao início</Link>
         </Container>
       </div>
     );
   }
 
   const ProfileIcon = profile.icon;
-  const hasPdf = profile.pdf && profile.pdf !== '#';
+  const others = Object.entries(profiles).filter(([otherId]) => otherId !== id);
+
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+  const shareText = `Meu perfil no teste vocacional NEXA é ${profile.title} (${profile.subtitle}). Descubra o seu:`;
+  const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+  const xUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt('Copie o link:', shareUrl);
+    }
+  };
 
   return (
-    <div className={styles.profilePage} style={{ '--profile-color': profile.color }}>
+    <div className={styles.page} style={{ '--profile-color': profile.color, '--tab-indicator': profile.color }}>
       <Backdrop glows={[{ color: profile.color }]} />
+      <TopBar />
 
-      <Container className={styles.content}>
-        <Link to="/" className={styles.backLink}>
-          <ArrowLeft size={18} aria-hidden="true" />
-          Voltar ao início
-        </Link>
-
-        <div className={styles.resultHeader}>
-          <div className={styles.resultBadge}>Seu Resultado</div>
-          <div className={styles.profileIconLarge}>
-            {ProfileIcon && <ProfileIcon size={48} aria-hidden="true" />}
-          </div>
-          <h1 className={styles.profileTitle}>{profile.title || 'Perfil Profissional'}</h1>
-          <p className={styles.profileSubtitle}>{profile.subtitle || 'Desenvolvedor'}</p>
-
-          <div className={styles.welcomeSection}>
-            <h2>{safeGet(profile, 'welcome.title', 'Parabéns!')}</h2>
-            <p className={styles.welcomeDescription}>{safeGet(profile, 'welcome.description', 'Seu perfil foi identificado com sucesso.')}</p>
-            <div className={styles.superpowerBox}>
-              <strong>Seu superpoder:</strong> {safeGet(profile, 'welcome.superpower', 'Habilidade única em resolver problemas complexos.')}
-            </div>
-          </div>
-        </div>
-
-        <section className={styles.profileSection}>
-          <h2 className={styles.sectionTitle}>Este é o Seu Mundo</h2>
-
-          <div className={styles.contentCard}>
-            <h3>O que você vai fazer no dia a dia:</h3>
-            <ul className={styles.tasksList}>
-              {safeMap(profile.dailyTasks).map((task, index) => (
-                <li key={index}><span className={styles.bullet} aria-hidden="true" />{task}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className={styles.grid2}>
-            <div className={styles.contentCard}>
-              <h3>Habilidades Técnicas Essenciais</h3>
-              <div className={styles.skillsBreakdown}>
-                {safeObjectEntries(profile.technicalSkills).map(([category, skills]) => (
-                  <div key={category} className={styles.skillCategory}>
-                    <strong className={styles.skillCategoryTitle}>
-                      {category.charAt(0).toUpperCase() + category.slice(1)}:
-                    </strong>
-                    <p>
-                      {Array.isArray(skills)
-                        ? skills.join(', ')
-                        : typeof skills === 'string'
-                          ? skills
-                          : JSON.stringify(skills)
-                      }
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.contentCard}>
-              <h3>Habilidades Comportamentais</h3>
-              <ul className={styles.characteristicsList}>
-                {safeMap(profile.behavioralSkills).map((skill, index) => (
-                  <li key={index}>
-                    <span className={styles.checkIcon} aria-hidden="true"><Check size={14} /></span>
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className={styles.contentCard}>
-            <h3>Por que essa área é incrível?</h3>
-            <ul className={styles.amazingList}>
-              {safeMap(profile.whyAmazing).map((reason, index) => (
-                <li key={index}><Star size={20} className={styles.listIcon} aria-hidden="true" />{reason}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className={`${styles.profileSection} ${styles.ctaDownload}`}>
-          <h2 className={styles.sectionTitle}>Sua Trilha de Imersão Básica (4 Semanas)</h2>
-          <p>Baixe o guia completo com a trilha detalhada de estudos para os próximos 30 dias</p>
-
-          <a
-            href={profile.pdf}
-            download={`trilha-${id}.pdf`}
-            className={styles.btnDownload}
-            onClick={(e) => {
-              if (!hasPdf) {
-                e.preventDefault();
-                alert(`A trilha para ${profile.title} estará disponível em breve!`);
-              }
-            }}
-          >
-            <Download size={20} aria-hidden="true" />
-            Baixar Trilha Completa (PDF)
-          </a>
-
-          {!hasPdf && (
-            <p className={styles.pdfSoon}>
-              <Clock size={16} aria-hidden="true" />
-              A trilha para {profile.title} estará disponível em breve!
+      <Container as="main" className={styles.content}>
+        {/* TOPO: resultado + trilha em PDF, sem precisar rolar */}
+        <section className={styles.hero} aria-labelledby="profile-title">
+          <div className={styles.summary}>
+            <p className={styles.eyebrow}>
+              <Sparkles size={16} aria-hidden="true" />
+              Seu resultado
             </p>
-          )}
-        </section>
-
-        <section className={styles.profileSection}>
-          <h2 className={styles.sectionTitle}>Navegando pela Educação Formal</h2>
-
-          <div className={styles.grid2}>
-            {[
-              ['Graduações Recomendadas', 'education.graduations'],
-              ['Certificações de Mercado', 'education.certifications'],
-              ['Cursos Técnicos & Profissionalizantes', 'education.courses'],
-              ['Bootcamps Intensivos', 'education.bootcamps'],
-            ].map(([title, path]) => (
-              <div key={path} className={styles.contentCard}>
-                <h3>{title}</h3>
-                <ul className={styles.educationList}>
-                  {safeMap(safeGet(profile, path)).map((item, index) => (
-                    <li key={index}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.profileSection}>
-          <h2 className={styles.sectionTitle}>O Mercado e a Carreira</h2>
-
-          <div className={styles.contentCard}>
-            <h3>Quem contrata profissionais dessa área:</h3>
-            <div className={styles.companiesGrid}>
-              {safeMap(safeGet(profile, 'market.whoHires')).map((company, index) => (
-                <div key={index} className={styles.companyTag}>
-                  {company}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.grid12}>
-            <div className={`${styles.contentCard} ${styles.salaryCard}`}>
-              <h3>Cargos de Entrada</h3>
-              <ul className={styles.educationList}>
-                {safeMap(safeGet(profile, 'market.entryCareers')).map((career, index) => (
-                  <li key={index}>{career}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={`${styles.contentCard} ${styles.salaryCard}`}>
-              <h3>Faixa Salarial de Entrada (Brasil 2024)</h3>
-              <div className={styles.salaryRanges}>
-                {safeObjectEntries(safeGet(profile, 'market.salary', {})).map(([level, range]) => (
-                  <div key={level} className={styles.salaryItem}>
-                    <span className={styles.salaryLevel}>{SALARY_LABELS[level] || level}</span>
-                    <span className={styles.salaryRange}>{range}</span>
-                  </div>
-                ))}
+            <div className={styles.titleRow}>
+              <span className={styles.profileIcon} aria-hidden="true">
+                <ProfileIcon size={32} />
+              </span>
+              <div>
+                <h1 id="profile-title" className={styles.title}>{profile.title}</h1>
+                <p className={styles.subtitle}>{profile.subtitle}</p>
               </div>
             </div>
+            <p className={styles.superpower}>
+              <strong>Seu superpoder:</strong> {profile.welcome.superpower}
+            </p>
           </div>
 
-          <div className={styles.contentCard}>
-            <h3>Como se preparar para a primeira vaga:</h3>
-            <ol className={styles.preparationList}>
-              {safeMap(safeGet(profile, 'market.preparation')).map((prep, index) => (
-                <li key={index}>{prep}</li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className={styles.profileSection}>
-          <h2 className={styles.sectionTitle}>Recursos NEXA Recomendados</h2>
-
-          <div className={styles.grid2}>
-            {[
-              ['Livros Fundamentais', BookOpen, safeGet(profile, 'resources.books')],
-              ['Canais do YouTube', MonitorPlay, safeGet(profile, 'resources.youtube')],
-              ['Blogs e Fóruns', Globe,
-                safeGet(profile, 'resources.blogs') ||
-                safeGet(profile, 'resources.platforms') ||
-                safeGet(profile, 'resources.newsletters')],
-              ['Ferramentas Essenciais', Wrench, safeGet(profile, 'resources.tools')],
-            ].map(([title, Icon, items]) => (
-              <div key={title} className={styles.contentCard}>
-                <h3 className={styles.iconTitle}>
-                  <Icon size={20} aria-hidden="true" />
-                  {title}
-                </h3>
-                <ul className={styles.resourcesList}>
-                  {safeMap(items).map((item, index) => (
-                    <li key={index}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.profileSection}>
-          <h2 className={styles.sectionTitle}>Próximos Passos na Sua Jornada</h2>
-
-          <div className={styles.contentCard}>
-            <h3>Após dominar o básico, explore:</h3>
-            <ul className={styles.nextStepsList}>
-              {safeMap(safeGet(profile, 'nextSteps.advanced')).map((step, index) => (
-                <li key={index}><ChevronRight size={18} className={styles.listIcon} aria-hidden="true" />{step}</li>
-              ))}
-            </ul>
-          </div>
-
-          {safeGet(profile, 'nextSteps.specializations') && (
-            <div className={styles.contentCard}>
-              <h3>Especializações Possíveis:</h3>
-              <div className={styles.specializationsGrid}>
-                {safeMap(safeGet(profile, 'nextSteps.specializations')).map((spec, index) => (
-                  <div key={index} className={styles.specializationCard}>
-                    {spec}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className={styles.contentCard}>
-            <h3>Comunidades para se conectar:</h3>
-            <ul className={styles.communitiesList}>
-              {safeMap(safeGet(profile, 'nextSteps.communities')).map((community, index) => (
-                <li key={index}><Users size={18} className={styles.listIcon} aria-hidden="true" />{community}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className={styles.quoteSection}>
-          <p className={styles.quoteText}>{profile.quote || 'Sua jornada na tecnologia começa aqui. Aproveite cada passo!'}</p>
-          <div className={styles.quoteAuthor}>Equipe NEXA</div>
-          <div className={styles.quoteContact}>www.nexatech.com | contato@nexatech.com</div>
-        </section>
-
-        <div className={styles.ctaSection}>
-          <h2>Pronto para começar sua jornada?</h2>
-          <p>Compartilhe seu resultado e inspire outras pessoas a descobrirem seus perfis!</p>
-          <div className={styles.shareButtons}>
-            <button className={styles.btnShare}>
-              Compartilhar no LinkedIn
-            </button>
-            <button className={styles.btnShare}>
-              Compartilhar no Twitter
-            </button>
-            <Link to="/questionario" className={styles.btnSecondary}>
-              Refazer o Teste
-              <ArrowRight size={18} aria-hidden="true" />
+          <aside className={styles.trailCard} aria-label="Trilha de estudos">
+            <h2 className={styles.trailTitle}>Sua trilha de 4 semanas</h2>
+            <p className={styles.trailText}>
+              Um plano de estudos para os seus primeiros 30 dias como {profile.subtitle}.
+            </p>
+            <a href={profile.pdf} download={`trilha-${id}.pdf`} className={`${styles.btn} ${styles.btnPrimary}`}>
+              <Download size={20} aria-hidden="true" />
+              Baixar Trilha (PDF)
+            </a>
+            <Link to="/questionario" className={styles.retake}>
+              <RotateCcw size={16} aria-hidden="true" />
+              Refazer o teste
             </Link>
+          </aside>
+        </section>
+
+        {/* CORPO: a pessoa escolhe o que ler */}
+        <Tabs label={`Detalhes do perfil ${profile.title}`} tabs={buildTabs(profile)} />
+
+        {/* COMPARTILHAR */}
+        <section className={styles.share} aria-labelledby="share-title">
+          <h2 id="share-title" className={styles.sectionTitle}>Compartilhe seu resultado</h2>
+          <div className={styles.shareButtons}>
+            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${styles.btnSecondary}`}>
+              <Linkedin size={18} aria-hidden="true" />
+              Compartilhar no LinkedIn
+            </a>
+            <a href={xUrl} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${styles.btnSecondary}`}>
+              <XIcon />
+              Compartilhar no X
+            </a>
+            <button type="button" onClick={copyLink} className={`${styles.btn} ${styles.btnSecondary}`}>
+              {copied ? <Check size={18} aria-hidden="true" /> : <Link2 size={18} aria-hidden="true" />}
+              {copied ? 'Link copiado' : 'Copiar link'}
+            </button>
           </div>
-        </div>
+          <p className={styles.srOnly} aria-live="polite">{copied ? 'Link copiado para a área de transferência' : ''}</p>
+        </section>
+
+        {/* OUTROS PERFIS */}
+        <section className={styles.others} aria-labelledby="others-title">
+          <h2 id="others-title" className={styles.sectionTitle}>Ver outros perfis</h2>
+          <ul className={styles.othersGrid}>
+            {others.map(([otherId, other]) => {
+              const Icon = other.icon;
+              return (
+                <li key={otherId} className={styles.otherCard} style={{ '--other-color': other.color }}>
+                  <span className={styles.otherIcon} aria-hidden="true"><Icon size={20} /></span>
+                  <div className={styles.otherText}>
+                    <h3>
+                      <button type="button" className={styles.otherButton} onClick={() => setPreviewId(otherId)} aria-haspopup="dialog">
+                        {other.title.replace(/^O /, '')}
+                      </button>
+                    </h3>
+                    <p>{other.subtitle}</p>
+                  </div>
+                  <ArrowRight size={18} className={styles.otherArrow} aria-hidden="true" />
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       </Container>
+
+      <ProfilePreview
+        profile={previewId ? profiles[previewId] : null}
+        onClose={() => setPreviewId(null)}
+      />
     </div>
   );
 }
