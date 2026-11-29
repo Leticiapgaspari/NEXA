@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { calcularPerfil } from '../utils/calcularPerfil';
 import { questions } from '../data/questions';
 import Container from '../components/Container/Container';
@@ -39,19 +39,16 @@ export default function QuestionarioPage() {
     navigate(`/perfil/${result.profileId}`);
   }, [navigate]);
 
-  const handleNext = useCallback(() => {
-    if (!selectedOption) return;
-    if (isLast) {
-      finish(answers);
-    } else {
-      goTo(currentQuestion + 1, 'forward');
-    }
-  }, [selectedOption, isLast, answers, currentQuestion, finish, goTo]);
+  // só existe na última pergunta: nas outras, escolher a opção já avança
+  const handleFinish = useCallback(() => {
+    if (isLast && selectedOption) finish(answers);
+  }, [isLast, selectedOption, answers, finish]);
 
   const handlePrevious = useCallback(() => {
     if (currentQuestion > 0) goTo(currentQuestion - 1, 'back');
   }, [currentQuestion, goTo]);
 
+  // escolher (ou repetir a opção já marcada, ao voltar) avança sozinho
   const handleSelectOption = useCallback((option) => {
     // ignora cliques repetidos enquanto o avanço automático está pendente
     if (timerRef.current) return;
@@ -64,7 +61,7 @@ export default function QuestionarioPage() {
     }
   }, [currentQuestion, isLast, goTo]);
 
-  // Teclado: A–F escolhem a opção, Enter avança
+  // Teclado: A–F respondem; Enter só vale na última pergunta, para ver o resultado
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -77,15 +74,15 @@ export default function QuestionarioPage() {
       }
 
       // Enter num botão ou link já dispara o clique nativo; não duplicar
-      if (e.key === 'Enter' && !e.target.closest('button, a')) {
+      if (e.key === 'Enter' && isLast && !e.target.closest('button, a')) {
         e.preventDefault();
-        handleNext();
+        handleFinish();
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [question, handleSelectOption, handleNext]);
+  }, [question, isLast, handleSelectOption, handleFinish]);
 
   // ao trocar de pergunta, leva o foco ao enunciado (leitores de tela anunciam a nova pergunta)
   useEffect(() => {
@@ -155,7 +152,6 @@ export default function QuestionarioPage() {
                 >
                   <span className={styles.optionLetter} aria-hidden="true">{key}</span>
                   <span className={styles.optionText}>{value}</span>
-                  <span className={styles.optionCheck} aria-hidden="true"><Check size={14} /></span>
                 </button>
               );
             })}
@@ -163,29 +159,32 @@ export default function QuestionarioPage() {
         </div>
 
         <div className={styles.navigationButtons}>
-          <button
-            type="button"
-            className={`${styles.btnNav} ${styles.btnPrevious}`}
-            onClick={handlePrevious}
-            disabled={currentQuestion === 0}
-          >
-            <ArrowLeft size={18} aria-hidden="true" />
-            Anterior
-          </button>
+          {currentQuestion > 0 && (
+            <button
+              type="button"
+              className={`${styles.btnNav} ${styles.btnPrevious}`}
+              onClick={handlePrevious}
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+              Anterior
+            </button>
+          )}
 
-          <button
-            type="button"
-            className={`${styles.btnNav} ${styles.btnNext} ${isLast && selectedOption ? styles.btnReady : ''}`}
-            onClick={handleNext}
-            disabled={!selectedOption}
-          >
-            {isLast ? 'Ver resultado' : 'Próxima'}
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
+          {isLast && (
+            <button
+              type="button"
+              className={`${styles.btnNav} ${styles.btnNext} ${selectedOption ? styles.btnReady : ''}`}
+              onClick={handleFinish}
+              disabled={!selectedOption}
+            >
+              Ver resultado
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         <p className={styles.hint}>
-          Use as teclas <kbd>A</kbd>–<kbd>F</kbd> para escolher e <kbd>Enter</kbd> para avançar.
+          Use as teclas <kbd>A</kbd>–<kbd>F</kbd> para responder.
         </p>
       </Container>
     </div>

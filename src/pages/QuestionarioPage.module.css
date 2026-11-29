@@ -157,7 +157,7 @@
 
 .optionButton.selected {
   border-color: var(--color-accent);
-  background: var(--color-accent-tint);
+  background: rgba(100, 255, 218, 0.14);
 }
 
 .optionLetter {
@@ -187,32 +187,21 @@
   line-height: var(--leading-normal);
 }
 
-.optionCheck {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 50%;
-  color: transparent;
-  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
-}
-
-.optionButton.selected .optionCheck {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-bg);
-}
-
 /* ==========================================================================
    Navegação
    ========================================================================== */
+/* "Anterior" à esquerda; "Ver resultado" (só na última) à direita */
 .navigationButtons {
   display: flex;
-  justify-content: space-between;
   gap: var(--space-4);
+}
+
+.navigationButtons:empty {
+  display: none;
+}
+
+.btnNext {
+  margin-left: auto;
 }
 
 .btnNav {
