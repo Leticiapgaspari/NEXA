@@ -9,6 +9,7 @@ import NexaLogo from '../components/NexaLogo/NexaLogo';
 import Backdrop from '../components/Backdrop/Backdrop';
 import ProfilePreview from '../components/ProfilePreview/ProfilePreview';
 import { profiles as profileData } from '../data/profiles';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import styles from './LandingPage.module.css';
 
 const profileCards = [
@@ -60,6 +61,7 @@ export default function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
   const [previewId, setPreviewId] = useState(null);
   const year = new Date().getFullYear();
+  useDocumentTitle(null);
 
   useEffect(() => {
     const handleScroll = () => {

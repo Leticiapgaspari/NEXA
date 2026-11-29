@@ -14,7 +14,7 @@
   /* Cores: texto */
   --color-text: #e6f1ff;
   --color-text-soft: #ccd6f6;
-  --color-text-muted: #8892b0;
+  --color-text-muted: #94a0bd; /* ≥ 5:1 sobre os cards e o brilho do hero (WCAG AA) */
 
   /* Cores: destaque (usar só em botões principais, links e no destaque do título) */
   --color-accent: #64ffda;
@@ -87,12 +87,6 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
-
-/* TODO (etapa 6): encontrar o elemento que estoura e remover este !important */
-html,
-body {
-  overflow-x: hidden !important;
 }
 
 /* ---------- Base ---------- */

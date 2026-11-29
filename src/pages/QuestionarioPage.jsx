@@ -6,6 +6,7 @@ import { questions } from '../data/questions';
 import Container from '../components/Container/Container';
 import TopBar from '../components/TopBar/TopBar';
 import Backdrop from '../components/Backdrop/Backdrop';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import styles from './QuestionarioPage.module.css';
 
 // tempo entre escolher uma opção e ir para a próxima pergunta
@@ -16,6 +17,7 @@ export default function QuestionarioPage() {
   const [answers, setAnswers] = useState({});
   const [direction, setDirection] = useState('forward');
   const navigate = useNavigate();
+  useDocumentTitle('Teste vocacional');
 
   const timerRef = useRef(null);
   const titleRef = useRef(null);

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight, Check, Download, RotateCcw, Briefcase, Wrench, GraduationCap,
-  TrendingUp, BookOpen, Linkedin, Link2, Sparkles,
+  TrendingUp, BookOpen, Linkedin, Link2, Sparkles, Share2, ClipboardList,
 } from 'lucide-react';
 import TopBar from '../components/TopBar/TopBar';
 import Container from '../components/Container/Container';
@@ -10,6 +10,7 @@ import Backdrop from '../components/Backdrop/Backdrop';
 import Tabs from '../components/Tabs/Tabs';
 import ProfilePreview from '../components/ProfilePreview/ProfilePreview';
 import { profiles } from '../data/profiles';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import styles from './PerfilPage.module.css';
 
 // rótulos em português para as categorias de habilidades técnicas dos dados
@@ -58,7 +59,7 @@ function TagList({ items }) {
   );
 }
 
-function buildTabs(profile) {
+function buildTabs(profile, isShared) {
   const { education = {}, market = {}, resources = {}, nextSteps = {} } = profile;
   const reading = resources.blogs
     ? ['Blogs e fóruns', resources.blogs]
@@ -73,7 +74,8 @@ function buildTabs(profile) {
       icon: Briefcase,
       content: (
         <>
-          <p className={styles.intro}>{profile.welcome.description}</p>
+          {/* o texto de boas-vindas fala com quem fez o teste ("Sua análise…") */}
+          {!isShared && <p className={styles.intro}>{profile.welcome.description}</p>}
           <div className={styles.grid}>
             <InfoCard title="O que você vai fazer">
               <BulletList items={profile.dailyTasks} />
@@ -177,6 +179,11 @@ export default function PerfilPage() {
   const profile = profiles[id];
   const [copied, setCopied] = useState(false);
   const [previewId, setPreviewId] = useState(null);
+  const [searchParams] = useSearchParams();
+  // aberto a partir de um link compartilhado por outra pessoa
+  const isShared = searchParams.get('compartilhado') === '1';
+
+  useDocumentTitle(profile ? profile.title.replace(/^O /, '') : 'Perfil não encontrado');
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -198,7 +205,8 @@ export default function PerfilPage() {
   const ProfileIcon = profile.icon;
   const others = Object.entries(profiles).filter(([otherId]) => otherId !== id);
 
-  const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+  // o link compartilhado sempre abre no modo "Resultado compartilhado"
+  const shareUrl = `${window.location.origin}/perfil/${id}?compartilhado=1`;
   const shareText = `Meu perfil no teste vocacional NEXA é ${profile.title} (${profile.subtitle}). Descubra o seu:`;
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
   const xUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
@@ -223,8 +231,8 @@ export default function PerfilPage() {
         <section className={styles.hero} aria-labelledby="profile-title">
           <div className={styles.summary}>
             <p className={styles.eyebrow}>
-              <Sparkles size={16} aria-hidden="true" />
-              Seu resultado
+              {isShared ? <Share2 size={16} aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
+              {isShared ? 'Resultado compartilhado' : 'Seu resultado'}
             </p>
             <div className={styles.titleRow}>
               <span className={styles.profileIcon} aria-hidden="true">
@@ -236,48 +244,68 @@ export default function PerfilPage() {
               </div>
             </div>
             <p className={styles.superpower}>
-              <strong>Seu superpoder:</strong> {profile.welcome.superpower}
+              <strong>{isShared ? 'Superpoder:' : 'Seu superpoder:'}</strong> {profile.welcome.superpower}
             </p>
           </div>
 
-          <aside className={styles.trailCard} aria-label="Trilha de estudos">
-            <h2 className={styles.trailTitle}>Sua trilha de 4 semanas</h2>
-            <p className={styles.trailText}>
-              Um plano de estudos para os seus primeiros 30 dias como {profile.subtitle}.
-            </p>
-            <a href={profile.pdf} download={`trilha-${id}.pdf`} className={`${styles.btn} ${styles.btnPrimary}`}>
-              <Download size={20} aria-hidden="true" />
-              Baixar Trilha (PDF)
-            </a>
-            <Link to="/questionario" className={styles.retake}>
-              <RotateCcw size={16} aria-hidden="true" />
-              Refazer o teste
-            </Link>
-          </aside>
+          {isShared ? (
+            <aside className={styles.trailCard} aria-label="Faça o seu teste">
+              <h2 className={styles.trailTitle}>E o seu perfil, qual é?</h2>
+              <p className={styles.trailText}>
+                Alguém compartilhou este resultado com você. Responda 10 perguntas e descubra
+                qual dos 6 perfis tech combina com você.
+              </p>
+              <Link to="/questionario" className={`${styles.btn} ${styles.btnPrimary}`}>
+                <ClipboardList size={20} aria-hidden="true" />
+                Fazer o meu teste
+              </Link>
+              <a href={profile.pdf} download={`trilha-${id}.pdf`} className={styles.retake}>
+                <Download size={16} aria-hidden="true" />
+                Baixar a trilha deste perfil (PDF)
+              </a>
+            </aside>
+          ) : (
+            <aside className={styles.trailCard} aria-label="Trilha de estudos">
+              <h2 className={styles.trailTitle}>Sua trilha de 4 semanas</h2>
+              <p className={styles.trailText}>
+                Um plano de estudos para os seus primeiros 30 dias como {profile.subtitle}.
+              </p>
+              <a href={profile.pdf} download={`trilha-${id}.pdf`} className={`${styles.btn} ${styles.btnPrimary}`}>
+                <Download size={20} aria-hidden="true" />
+                Baixar Trilha (PDF)
+              </a>
+              <Link to="/questionario" className={styles.retake}>
+                <RotateCcw size={16} aria-hidden="true" />
+                Refazer o teste
+              </Link>
+            </aside>
+          )}
         </section>
 
         {/* CORPO: a pessoa escolhe o que ler */}
-        <Tabs label={`Detalhes do perfil ${profile.title}`} tabs={buildTabs(profile)} />
+        <Tabs label={`Detalhes do perfil ${profile.title}`} tabs={buildTabs(profile, isShared)} />
 
-        {/* COMPARTILHAR */}
-        <section className={styles.share} aria-labelledby="share-title">
-          <h2 id="share-title" className={styles.sectionTitle}>Compartilhe seu resultado</h2>
-          <div className={styles.shareButtons}>
-            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${styles.btnSecondary}`}>
-              <Linkedin size={18} aria-hidden="true" />
-              Compartilhar no LinkedIn
-            </a>
-            <a href={xUrl} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${styles.btnSecondary}`}>
-              <XIcon />
-              Compartilhar no X
-            </a>
-            <button type="button" onClick={copyLink} className={`${styles.btn} ${styles.btnSecondary}`}>
-              {copied ? <Check size={18} aria-hidden="true" /> : <Link2 size={18} aria-hidden="true" />}
-              {copied ? 'Link copiado' : 'Copiar link'}
-            </button>
-          </div>
-          <p className={styles.srOnly} aria-live="polite">{copied ? 'Link copiado para a área de transferência' : ''}</p>
-        </section>
+        {/* COMPARTILHAR (só para quem fez o teste) */}
+        {!isShared && (
+          <section className={styles.share} aria-labelledby="share-title">
+            <h2 id="share-title" className={styles.sectionTitle}>Compartilhe seu resultado</h2>
+            <div className={styles.shareButtons}>
+              <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${styles.btnSecondary}`}>
+                <Linkedin size={18} aria-hidden="true" />
+                Compartilhar no LinkedIn
+              </a>
+              <a href={xUrl} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${styles.btnSecondary}`}>
+                <XIcon />
+                Compartilhar no X
+              </a>
+              <button type="button" onClick={copyLink} className={`${styles.btn} ${styles.btnSecondary}`}>
+                {copied ? <Check size={18} aria-hidden="true" /> : <Link2 size={18} aria-hidden="true" />}
+                {copied ? 'Link copiado' : 'Copiar link'}
+              </button>
+            </div>
+            <p className={styles.srOnly} aria-live="polite">{copied ? 'Link copiado para a área de transferência' : ''}</p>
+          </section>
+        )}
 
         {/* OUTROS PERFIS */}
         <section className={styles.others} aria-labelledby="others-title">
