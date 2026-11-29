@@ -1,0 +1,128 @@
+.colMd6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 0 1rem;
+}
+
+.colMd4 {
+  flex: 0 0 33.333%;
+  max-width: 33.333%;
+  padding: 0 1rem;
+}
+
+.minVh100 {
+  min-height: 100vh;
+}
+
+.alignItemsCenter {
+  align-items: center;
+}
+
+.dNone {
+  display: none;
+}
+
+.dLgFlex {
+  display: none;
+}
+
+.dLgBlock {
+  display: none;
+}
+
+.mb4 {
+  margin-bottom: 1.5rem;
+}
+
+.mbMd0 {
+  margin-bottom: 0;
+}
+
+@media (min-width: 992px) {
+  .dLgFlex {
+    display: flex;
+  }
+  
+  .dLgBlock {
+    display: block;
+  }
+}
+
+@media (max-width: 991px) {
+  .colLg6, .colLg4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .colMd6, .colMd4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+.mt4 {
+  margin-top: 1.5rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -1rem;
+}
+
+.g4 {
+  margin: 0 -0.5rem;
+}
+
+.g4 > * {
+  padding: 0 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.colLg6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 0 1rem;
+}
+
+.colLg4 {
+  flex: 0 0 33.333%;
+  max-width: 33.333%;
+  padding: 0 1rem;
+}
+
+.colLg8 {
+  flex: 0 0 66.666%;
+  max-width: 66.666%;
+  padding: 0 1rem;
+}
+
+@media (max-width: 991px) {
+  .colLg6,
+  .colLg4,
+  .colLg8 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  min-height: auto;
+  overflow: visible;
+}
+@media (max-width: 991px) {
+  
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  
+  .container {
+    padding: 0 0.5rem;
+  }
+}

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import logo from '../assets/img/logo-nexa-transparente.png';
+import styles from './LandingPage.module.css';
+import layout from '../styles/layout.module.css';
 
 export default function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
@@ -53,100 +55,100 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="landing-page">
+    <div className={styles.landingPage}>
       {/* HEADER */}
-      <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        <div className="container-fluid px-4">
-          <div className="navbar-content">
-            <div className="logo">
-              <img src={logo} alt="NEXA" className="logo-image" />             
-              <span className="logo-dot"></span>
+      <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
+        <div>
+          <div className={styles.navbarContent}>
+            <div className={styles.logo}>
+              <img src={logo} alt="NEXA" className={styles.logoImage} />             
+              <span className={styles.logoDot}></span>
             </div>
             
-            <nav className="nav-menu d-none d-lg-flex">
-              <a href="#home" className="nav-link">Home</a>
-              <a href="#como-funciona" className="nav-link">Como Funciona</a>
-              <a href="#perfis" className="nav-link">Perfis</a>
-              <a href="#contato" className="nav-link">Contato</a>
+            <nav className={`${styles.navMenu} ${layout.dNone} ${layout.dLgFlex}`}>
+              <a href="#home" className={styles.navLink}>Home</a>
+              <a href="#como-funciona" className={styles.navLink}>Como Funciona</a>
+              <a href="#perfis" className={styles.navLink}>Perfis</a>
+              <a href="#contato" className={styles.navLink}>Contato</a>
             </nav>
 
             <Link to="/questionario">
-              <button className="btn-cta">Começar Agora</button>
+              <button className={styles.btnCta}>Começar Agora</button>
             </Link>
           </div>
         </div>
       </header>
 
       {/* HERO SECTION */}
-      <section className="hero" id="home">
-        <div className="hero-background">
-          <div className="grid-overlay"></div>
-          <div className="gradient-orb orb-1"></div>
-          <div className="gradient-orb orb-2"></div>
+      <section className={styles.hero} id="home">
+        <div className={styles.heroBackground}>
+          <div className={styles.gridOverlay}></div>
+          <div className={`${styles.gradientOrb} ${styles.orb1}`}></div>
+          <div className={`${styles.gradientOrb} ${styles.orb2}`}></div>
         </div>
         
-        <div className="container">
-          <div className="row align-items-center min-vh-100">
-            <div className="col-lg-6">
-              <div className="hero-content">
-                <div className="badge-new">Novo teste inteligente</div>
-                <h1 className="hero-title">
-                  Descubra sua carreira em <span className="highlight">tecnologia</span>
+        <div className={layout.container}>
+          <div className={`${layout.row} ${layout.alignItemsCenter} ${layout.minVh100}`}>
+            <div className={layout.colLg6}>
+              <div className={styles.heroContent}>
+                <div className={styles.badgeNew}>Novo teste inteligente</div>
+                <h1 className={styles.heroTitle}>
+                  Descubra sua carreira em <span className={styles.highlight}>tecnologia</span>
                 </h1>
-                <p className="hero-subtitle">
+                <p className={styles.heroSubtitle}>
                   O NEXA identifica seu perfil tech ideal através de um teste inteligente e te guia para o sucesso na área certa
                 </p>
                 
-                <div className="cta-buttons">
+                <div className={styles.ctaButtons}>
                   <Link to="/questionario">
-                    <button className="btn-primary-large">
+                    <button className={styles.btnPrimaryLarge}>
                       Fazer Teste Gratuito
-                      <span className="arrow">→</span>
+                      <span className={styles.arrow}>→</span>
                     </button>
                   </Link>
-                  <button className="btn-secondary-large">
+                  <button className={styles.btnSecondaryLarge}>
                     Ver Demonstração
-                    <span className="play-icon">▶</span>
+                    <span>▶</span>
                   </button>
                 </div>
 
-                <div className="stats">
-                  <div className="stat-divider"></div>
-                  <div className="stat-item">
-                    <div className="stat-number">95%</div>
-                    <div className="stat-label">Precisão nos resultados</div>
+                <div className={styles.stats}>
+                  <div className={styles.statDivider}></div>
+                  <div className={styles.statItem}>
+                    <div className={styles.statNumber}>95%</div>
+                    <div className={styles.statLabel}>Precisão nos resultados</div>
                   </div>
-                  <div className="stat-divider"></div>
-                  <div className="stat-item">
-                    <div className="stat-number">10min</div>
-                    <div className="stat-label">Duração do teste</div>
+                  <div className={styles.statDivider}></div>
+                  <div className={styles.statItem}>
+                    <div className={styles.statNumber}>10min</div>
+                    <div className={styles.statLabel}>Duração do teste</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="col-lg-6 d-none d-lg-block">
-              <div className="hero-visual">
-                <div className="floating-card card-1">
-                  <div className="card-icon">⚙️</div>
-                  <div className="card-text">Backend</div>
+            <div className={`${layout.colLg6} ${layout.dNone} ${layout.dLgBlock}`}>
+              <div className={styles.heroVisual}>
+                <div className={`${styles.floatingCard} ${styles.card1}`}>
+                  <div className={styles.cardIcon}>⚙️</div>
+                  <div className={styles.cardText}>Backend</div>
                 </div>
-                <div className="floating-card card-2">
-                  <div className="card-icon">🎨</div>
-                  <div className="card-text">Frontend</div>
+                <div className={`${styles.floatingCard} ${styles.card2}`}>
+                  <div className={styles.cardIcon}>🎨</div>
+                  <div className={styles.cardText}>Frontend</div>
                 </div>
-                <div className="floating-card card-3">
-                  <div className="card-icon">🛡️</div>
-                  <div className="card-text">Security</div>
+                <div className={`${styles.floatingCard} ${styles.card3}`}>
+                  <div className={styles.cardIcon}>🛡️</div>
+                  <div className={styles.cardText}>Security</div>
                 </div>
-                <div className="floating-card card-4">
-                  <div className="card-icon">📊</div>
-                  <div className="card-text">Data Science</div>
+                <div className={`${styles.floatingCard} ${styles.card4}`}>
+                  <div className={styles.cardIcon}>📊</div>
+                  <div className={styles.cardText}>Data Science</div>
                 </div>
-                <div className="central-circle">
-                  <div className="pulse-ring"></div>
-                  <div className="pulse-ring ring-2"></div>
-                  <span className="central-text">NEXA</span>
+                <div className={styles.centralCircle}>
+                  <div className={styles.pulseRing}></div>
+                  <div className={`${styles.pulseRing} ${styles.ring2}`}></div>
+                  <span className={styles.centralText}>NEXA</span>
                 </div>
               </div>
             </div>
@@ -155,66 +157,66 @@ export default function LandingPage() {
       </section>
 
       {/* COMO FUNCIONA */}
-      <section className="how-it-works" id="como-funciona">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Como o NEXA funciona</h2>
-            <p className="section-subtitle">Três passos simples para descobrir seu futuro em tech</p>
+      <section className={styles.howItWorks} id="como-funciona">
+        <div className={layout.container}>
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionTitle}>Como o NEXA funciona</h2>
+            <p className={styles.sectionSubtitle}>Três passos simples para descobrir seu futuro em tech</p>
           </div>
 
-          <div className="steps-container">
-            <div className="step-item">
-              <div className="step-number">01</div>
-              <div className="step-content">
+          <div className={styles.stepsContainer}>
+            <div className={styles.stepItem}>
+              <div className={styles.stepNumber}>01</div>
+              <div className={styles.stepContent}>
                 <h3>Teste Personalizado</h3>
                 <p>Responda 10 perguntas simples sobre sua personalidade e interesses profissionais</p>
               </div>
-              <div className="step-icon">📝</div>
+              <div className={styles.stepIcon}>📝</div>
             </div>
 
-            <div className="step-connector"></div>
+            <div className={styles.stepConnector}></div>
 
-            <div className="step-item">
-              <div className="step-number">02</div>
-              <div className="step-content">
+            <div className={styles.stepItem}>
+              <div className={styles.stepNumber}>02</div>
+              <div className={styles.stepContent}>
                 <h3>Análise Inteligente</h3>
                 <p>Nossa tecnologia identifica entre 6 perfis tech qual combina perfeitamente com você</p>
               </div>
-              <div className="step-icon">🧠</div>
+              <div className={styles.stepIcon}>🧠</div>
             </div>
 
-            <div className="step-connector"></div>
+            <div className={styles.stepConnector}></div>
 
-            <div className="step-item">
-              <div className="step-number">03</div>
-              <div className="step-content">
+            <div className={styles.stepItem}>
+              <div className={styles.stepNumber}>03</div>
+              <div className={styles.stepContent}>
                 <h3>Guia Completo</h3>
                 <p>Receba um PDF personalizado com trilha de estudos e oportunidades de carreira</p>
               </div>
-              <div className="step-icon">📚</div>
+              <div className={styles.stepIcon}>📚</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* PERFIS DISPONÍVEIS */}
-      <section className="profiles" id="perfis">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Conheça os perfis que você pode descobrir</h2>
-            <p className="section-subtitle">Seis carreiras promissoras em tecnologia esperando por você</p>
+      <section className={styles.profiles} id="perfis">
+        <div className={layout.container}>
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionTitle}>Conheça os perfis que você pode descobrir</h2>
+            <p className={styles.sectionSubtitle}>Seis carreiras promissoras em tecnologia esperando por você</p>
           </div>
 
-          <div className="row g-4">
+          <div className={`${layout.row} ${layout.g4}`}>
             {profiles.map((profile, index) => (
-              <div key={index} className="col-md-6 col-lg-4">
-                <div className="profile-card" style={{'--profile-color': profile.color}}>
-                  <div className="profile-icon-wrapper">
-                    <span className="profile-icon">{profile.icon}</span>
+              <div key={index} className={`${layout.colMd6} ${layout.colLg4}`}>
+                <div className={styles.profileCard} style={{'--profile-color': profile.color}}>
+                  <div className={styles.profileIconWrapper}>
+                    <span className={styles.profileIcon}>{profile.icon}</span>
                   </div>
-                  <h4 className="profile-title">{profile.title}</h4>
-                  <p className="profile-description">{profile.description}</p>
-                  <div className="profile-shine"></div>
+                  <h4 className={styles.profileTitle}>{profile.title}</h4>
+                  <p className={styles.profileDescription}>{profile.description}</p>
+                  <div></div>
                 </div>
               </div>
             ))}
@@ -223,30 +225,30 @@ export default function LandingPage() {
       </section>
 
       {/* CTA FINAL */}
-      <section className="final-cta">
-        <div className="container">
-          <div className="cta-content">
-            <h2 className="cta-title">Pronto para descobrir seu futuro em tecnologia?</h2>
-            <p className="cta-subtitle">Junte-se a milhares de pessoas que encontraram sua carreira ideal com o NEXA</p>
+      <section className={styles.finalCta}>
+        <div className={layout.container}>
+          <div className={styles.ctaContent}>
+            <h2 className={styles.ctaTitle}>Pronto para descobrir seu futuro em tecnologia?</h2>
+            <p className={styles.ctaSubtitle}>Junte-se a milhares de pessoas que encontraram sua carreira ideal com o NEXA</p>
             
             <Link to="/questionario">
-              <button className="btn-cta-large">
+              <button className={styles.btnCtaLarge}>
                 Começar Agora - É Gratuito!
-                <span className="sparkle">✨</span>
+                <span className={styles.sparkle}>✨</span>
               </button>
             </Link>
 
-            <div className="guarantee-badges">
-              <div className="badge-item">
-                <span className="badge-icon">✓</span>
+            <div className={styles.guaranteeBadges}>
+              <div className={styles.badgeItem}>
+                <span className={styles.badgeIcon}>✓</span>
                 <span>100% gratuito</span>
               </div>
-              <div className="badge-item">
-                <span className="badge-icon">✓</span>
+              <div className={styles.badgeItem}>
+                <span className={styles.badgeIcon}>✓</span>
                 <span>Resultado imediato</span>
               </div>
-              <div className="badge-item">
-                <span className="badge-icon">✓</span>
+              <div className={styles.badgeItem}>
+                <span className={styles.badgeIcon}>✓</span>
                 <span>Sem cadastro necessário</span>
               </div>
             </div>
@@ -255,24 +257,24 @@ export default function LandingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="footer" id="contato">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-4 mb-4 mb-md-0">
-              <div className="footer-brand">
-                <div className="logo">
-                  <img src={logo} alt="NEXA" className="logo-image-footer" />
-                  <span className="logo-dot"></span>
+      <footer className={styles.footer} id="contato">
+        <div className={layout.container}>
+          <div className={layout.row}>
+            <div className={`${layout.colMd4} ${layout.mb4} ${layout.mbMd0}`}>
+              <div className={styles.footerBrand}>
+                <div className={styles.logo}>
+                  <img src={logo} alt="NEXA" className={styles.logoImageFooter} />
+                  <span className={styles.logoDot}></span>
                 </div>
-                <p className="footer-description">
+                <p className={styles.footerDescription}>
                   Sua plataforma de descoberta de carreiras em tecnologia
                 </p>
               </div>
             </div>
 
-            <div className="col-md-4 mb-4 mb-md-0">
-              <h6 className="footer-title">Links Rápidos</h6>
-              <ul className="footer-links">
+            <div className={`${layout.colMd4} ${layout.mb4} ${layout.mbMd0}`}>
+              <h6 className={styles.footerTitle}>Links Rápidos</h6>
+              <ul className={styles.footerLinks}>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#como-funciona">Como Funciona</a></li>
                 <li><a href="#perfis">Perfis</a></li>
@@ -280,18 +282,18 @@ export default function LandingPage() {
               </ul>
             </div>
 
-            <div className="col-md-4">
-              <h6 className="footer-title">Contato</h6>
-              <p className="footer-contact">contato@nexatech.com</p>
-              <div className="social-links">
-                <a href="#" className="social-link">LinkedIn</a>
-                <a href="#" className="social-link">Instagram</a>
-                <a href="#" className="social-link">GitHub</a>
+            <div className={layout.colMd4}>
+              <h6 className={styles.footerTitle}>Contato</h6>
+              <p className={styles.footerContact}>contato@nexatech.com</p>
+              <div className={styles.socialLinks}>
+                <a href="#" className={styles.socialLink}>LinkedIn</a>
+                <a href="#" className={styles.socialLink}>Instagram</a>
+                <a href="#" className={styles.socialLink}>GitHub</a>
               </div>
             </div>
           </div>
 
-          <div className="footer-bottom">
+          <div className={styles.footerBottom}>
             <p>&copy; 2025 NEXA. Todos os direitos reservados.</p>
           </div>
         </div>
